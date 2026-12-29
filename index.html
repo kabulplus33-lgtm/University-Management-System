@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">U</span><div><b>UniManage</b><small>Management Portal</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="students">♙ <span>Students</span></button>
+      <button class="nav-link" data-page="teachers">♧ <span>Teachers</span></button>
+      <button class="nav-link" data-page="courses">▤ <span>Courses</span></button>
+      <button class="nav-link" data-page="departments">⌂ <span>Departments</span></button>
+    </nav>
+    <div class="sidebar-footer">Semester Project<br><strong>University Management System</strong></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">UNIVERSITY ADMINISTRATION</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="user-chip"><span class="avatar">A</span><div><b>Administrator</b><small>System Admin</small></div></div>
+    </header>
+
+    <section id="dashboard-page" class="page active">
+      <div class="welcome"><div><p class="eyebrow light">WELCOME BACK</p><h2>University overview</h2><p>Manage your academic information from one place.</p></div><div class="welcome-mark">U</div></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon purple">♙</span><p>Total Students</p><h3 id="student-count">0</h3><small>Registered students</small></article>
+        <article class="stat-card"><span class="stat-icon blue">♧</span><p>Total Teachers</p><h3 id="teacher-count">0</h3><small>Teaching staff</small></article>
+        <article class="stat-card"><span class="stat-icon green">▤</span><p>Total Courses</p><h3 id="course-count">0</h3><small>Available courses</small></article>
+        <article class="stat-card"><span class="stat-icon orange">⌂</span><p>Departments</p><h3 id="department-count">0</h3><small>Academic departments</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Quick actions</h3><p>Choose a section to manage university records.</p></div></div>
+        <div class="quick-actions">
+          <button class="quick-card" data-go="students"><span>＋</span><b>Manage Students</b><small>Add and update student records</small></button>
+          <button class="quick-card" data-go="teachers"><span>＋</span><b>Manage Teachers</b><small>Maintain staff information</small></button>
+          <button class="quick-card" data-go="courses"><span>＋</span><b>Manage Courses</b><small>Organize academic courses</small></button>
+          <button class="quick-card" data-go="departments"><span>＋</span><b>Departments</b><small>View academic departments</small></button>
+        </div>
+      </div>
+      <p class="note">Demo application • Data is saved in this browser using Local Storage.</p>
+    </section>
+
+    <section id="students-page" class="page">
+      <div class="section-intro"><div><h2>Student Management</h2><p>Add, search, edit and delete student records.</p></div><button class="primary" id="add-student">＋ Add Student</button></div>
+      <div class="panel"><div class="toolbar"><input id="student-search" placeholder="Search students by name, ID or department..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead><tbody id="students-table"></tbody></table></div></div>
+    </section>
+
+    <section id="teachers-page" class="page">
+      <div class="section-intro"><div><h2>Teacher Management</h2><p>Maintain teaching staff information.</p></div><button class="primary" id="add-teacher">＋ Add Teacher</button></div>
+      <div class="panel"><div class="toolbar"><input id="teacher-search" placeholder="Search teachers..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Teacher ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead><tbody id="teachers-table"></tbody></table></div></div>
+    </section>
+
+    <section id="courses-page" class="page">
+      <div class="section-intro"><div><h2>Course Management</h2><p>Organize courses offered by the university.</p></div><button class="primary" id="add-course">＋ Add Course</button></div>
+      <div class="panel"><div class="toolbar"><input id="course-search" placeholder="Search courses..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Course Code</th><th>Course Name</th><th>Credit Hours</th><th>Department</th><th>Actions</th></tr></thead><tbody id="courses-table"></tbody></table></div></div>
+    </section>
+
+    <section id="departments-page" class="page">
+      <div class="section-intro"><div><h2>Department Management</h2><p>Manage academic departments.</p></div><button class="primary" id="add-department">＋ Add Department</button></div>
+      <div class="panel"><div class="toolbar"><input id="department-search" placeholder="Search departments..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Department ID</th><th>Department Name</th><th>Head of Department</th><th>Actions</th></tr></thead><tbody id="departments-table"></tbody></table></div></div>
+    </section>
+    <footer>© 2026 UniManage • University Management System</footer>
+  </main>
+
+  <dialog id="record-dialog">
+    <form method="dialog" id="record-form">
+      <div class="dialog-head"><div><p class="eyebrow">RECORD DETAILS</p><h2 id="dialog-title">Add record</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <div id="form-fields"></div>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="save-record" value="default">Save Record</button></div>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
